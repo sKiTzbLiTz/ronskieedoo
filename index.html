@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronnie T. Apuada — IT Engineer & Programmer</title>
+<meta name="description" content="Microsoft Certified IT Technician & Programmer with 25+ years of experience in systems development, networking, and infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d;
+  --bg-soft:#101216;
+  --panel:#13161b;
+  --line:#22262e;
+  --line-soft:#1a1d23;
+  --text:#e7e9ec;
+  --muted:#8a8f99;
+  --dim:#5d626c;
+  --accent:#c4ff3d;        /* electric lime */
+  --accent-soft:#e7ff9a;
+  --accent-dark:#7da82a;
+  --warm:#ff8857;
+  --serif:'Fraunces', ui-serif, Georgia, serif;
+  --sans:'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:'Geist Mono', ui-monospace, 'JetBrains Mono', monospace;
+  --r-sm:6px; --r-md:14px; --r-lg:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ====== noise + grain background ====== */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity:.35;
+  mix-blend-mode:overlay;
+}
+
+/* ====== nav ====== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  padding:18px 36px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(to bottom, rgba(10,11,13,.85), rgba(10,11,13,.4) 70%, transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .35s, background .35s;
+}
+nav.scrolled{
+  border-bottom:1px solid var(--line-soft);
+  background:rgba(10,11,13,.92);
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);
+  font-size:14px;letter-spacing:.02em;
+}
+.brand-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px rgba(196,255,61,.18), 0 0 18px rgba(196,255,61,.6);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.55;transform:scale(.85)}
+}
+.brand b{font-weight:600}
+.brand span{color:var(--muted)}
+
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--muted);
+  position:relative;
+  padding:6px 0;
+  transition:color .25s;
+}
+.nav-links a::before{
+  content:"//";color:var(--dim);margin-right:6px;font-size:11px;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  padding:9px 18px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--text);
+  transition:all .3s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.nav-cta::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%}
+.nav-cta:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
+
+/* ====== layout ====== */
+section{position:relative;z-index:2}
+.wrap{max-width:1280px;margin:0 auto;padding:0 36px}
+
+/* ====== HERO ====== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:140px 0 80px;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;
+  top:-30%;right:-20%;
+  width:900px;height:900px;
+  background:radial-gradient(circle, rgba(196,255,61,.08), transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:80px;
+  align-items:center;
+  position:relative;z-index:2;
+}
+.hero-meta{
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:28px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+.hero-meta .line{flex:0 0 40px;height:1px;background:var(--line)}
+.hero-meta .badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 11px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  background:var(--panel);
+}
+.hero-meta .badge::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+}
+
+.hero h1{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(52px, 8vw, 124px);
+  line-height:.95;
+  letter-spacing:-.035em;
+  margin-bottom:34px;
+  color:var(--text);
+}
+.hero h1 .italic{
+  font-style:italic;
+  font-weight:400;
+  color:var(--accent);
+}
+.hero h1 .strike{
+  position:relative;display:inline-block;
+}
+.hero h1 .strike::after{
+  content:"";position:absolute;
+  left:-2%;right:-2%;top:55%;
+  height:.08em;background:var(--warm);
+  transform-origin:left;
+}
+
+.hero-sub{
+  max-width:520px;
+  font-size:17px;
+  color:var(--muted);
+  margin-bottom:40px;
+  line-height:1.65;
+}
+.hero-sub b{color:var(--text);font-weight:500}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 24px;
+  border-radius:99px;
+  font-family:var(--mono);
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .3s ease;
+  border:1px solid transparent;
+}
+.btn-primary{
+  background:var(--accent);color:#0a0b0d;
+}
+.btn-primary:hover{
+  background:var(--accent-soft);
+  transform:translateY(-2px);
+  box-shadow:0 14px 40px rgba(196,255,61,.25);
+}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  border-color:var(--line);
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn .arrow{display:inline-block;transition:transform .3s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* ====== hero portrait ====== */
+.portrait-wrap{
+  position:relative;
+  display:flex;justify-content:center;align-items:center;
+}
+.portrait{
+  position:relative;
+  width:100%;max-width:430px;
+  aspect-ratio:4/5;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--line);
+  isolation:isolate;
+}
+.portrait img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:grayscale(.15) contrast(1.05);
+  transition:filter .6s, transform .6s;
+}
+.portrait:hover img{filter:grayscale(0) contrast(1);transform:scale(1.03)}
+.portrait::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(160deg, transparent 40%, rgba(10,11,13,.65));
+  pointer-events:none;
+}
+.portrait-tag{
+  position:absolute;
+  bottom:18px;left:18px;right:18px;
+  display:flex;justify-content:space-between;align-items:end;
+  z-index:2;
+  font-family:var(--mono);
+  font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.12em;
+}
+.portrait-tag b{display:block;color:var(--text);font-size:13px;margin-bottom:3px}
+
+.portrait-card{
+  position:absolute;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:14px 18px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  backdrop-filter:blur(10px);
+  z-index:3;
+}
+.portrait-card b{
+  display:block;
+  font-family:var(--serif);
+  font-weight:500;
+  font-style:italic;
+  font-size:22px;
+  color:var(--accent);
+  text-transform:none;
+  letter-spacing:0;
+  line-height:1;
+  margin-bottom:4px;
+}
+.card-1{top:-18px;right:-18px}
+.card-2{bottom:60px;left:-32px}
+
+.hero-stats{
+  position:absolute;
+  bottom:30px;left:0;right:0;
+  display:flex;gap:50px;
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--dim);
+  text-transform:uppercase;letter-spacing:.18em;
+  z-index:2;
+  border-top:1px solid var(--line-soft);
+  padding-top:24px;
+}
+.hero-stats .item{flex:1}
+.hero-stats .item b{
+  display:block;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:38px;
+  color:var(--text);
+  letter-spacing:-.02em;
+  margin-bottom:4px;
+}
+.hero-stats .item b em{font-style:italic;color:var(--accent);font-weight:400}
+
+/* ====== marquee ====== */
+.marquee{
+  border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);
+  padding:22px 0;
+  overflow:hidden;
+  background:var(--bg-soft);
+  position:relative;
+}
+.marquee-track{
+  display:flex;gap:60px;
+  white-space:nowrap;
+  animation:scroll 35s linear infinite;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.15em;
+}
+.marquee-track span{display:inline-flex;align-items:center;gap:60px}
+.marquee-track .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);display:inline-block;
+}
+@keyframes scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ====== about ====== */
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  margin-bottom:60px;
+  gap:40px;flex-wrap:wrap;
+}
+.section-label{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;letter-spacing:.18em;
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:18px;
+}
+.section-label::before{
+  content:"";width:24px;height:1px;background:var(--accent);
+}
+.section-title{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(38px, 5vw, 64px);
+  line-height:1;
+  letter-spacing:-.02em;
+}
+.section-title em{font-style:italic;color:var(--accent);font-weight:400}
+.section-head .text-right{
+  font-size:15px;color:var(--muted);
+  max-width:380px;text-align:right;
+}
+
+.about{padding:120px 0;border-top:1px solid var(--line-soft)}
+.about-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:80px;align-items:start;
+}
+.about-photo{
+  position:relative;
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.about-photo img{
+  width:100%;
+  filter:grayscale(.5) contrast(1.05);
+}
+.about-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 50%, rgba(196,255,61,.08));
+  mix-blend-mode:overlay;
+}
+.about-body p{
+  font-size:17px;
+  line-height:1.7;
+  color:var(--muted);
+  margin-bottom:20px;
+}
+.about-body p b{color:var(--text);font-weight:500}
+.about-body .lead{
+  font-family:var(--serif);
+  font-weight:300;
+  font-style:italic;
+  font-size:24px;
+  line-height:1.45;
+  color:var(--text);
+  margin-bottom:30px;
+  letter-spacing:-.01em;
+}
+
+.bio-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  margin-top:34px;
+  overflow:hidden;
+}
+.bio-item{
+  padding:18px 22px;
+  background:var(--bg);
+  font-family:var(--mono);
+}
+.bio-item .k{
+  font-size:11px;color:var(--dim);
+  text-transform:uppercase;letter-spacing:.15em;
+  margin-bottom:6px;
+}
+.bio-item .v{font-size:14px;color:var(--text)}
+
+.cert-card{
+  margin-top:30px;
+  padding:24px 28px;
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  background:linear-gradient(135deg, var(--panel), var(--bg-soft));
+  display:flex;align-items:center;gap:22px;
+  position:relative;overflow:hidden;
+}
+.cert-card::before{
+  content:"";position:absolute;
+  top:-50%;right:-10%;width:200px;height:200px;
+  background:radial-gradient(circle, rgba(196,255,61,.15), transparent 60%);
+}
+.cert-icon{
+  width:60px;height:60px;border-radius:14px;
+  background:var(--bg);border:1px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;position:relative;z-index:1;
+  font-family:var(--serif);font-style:italic;font-size:30px;
+  color:var(--accent);
+}
+.cert-card .info{position:relative;z-index:1}
+.cert-card .info b{
+  display:block;font-size:16px;color:var(--text);
+  margin-bottom:3px;font-weight:500;
+}
+.cert-card .info span{
+  font-family:var(--mono);font-size:12px;
+  color:var(--muted);
+}
+
+/* ====== services ====== */
+.services{padding:140px 0;border-top:1px solid var(--line-soft);background:var(--bg-soft);position:relative}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  overflow:hidden;
+}
+.svc{
+  padding:36px 30px;
+  background:var(--bg-soft);
+  position:relative;
+  transition:background .35s;
+  cursor:default;
+  min-height:230px;
+  display:flex;flex-direction:column;
+}
+.svc:hover{background:var(--bg)}
+.svc-num{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--dim);
+  margin-bottom:24px;
+  letter-spacing:.1em;
+}
+.svc-icon{
+  width:42px;height:42px;
+  border-radius:10px;
+  background:var(--bg);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:22px;
+  transition:all .35s;
+  font-family:var(--serif);font-style:italic;
+  font-size:20px;color:var(--accent);
+}
+.svc:hover .svc-icon{
+  background:var(--accent);color:#0a0b0d;border-color:var(--accent);
+  transform:rotate(-6deg);
+}
+.svc h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:21px;
+  letter-spacing:-.01em;
+  margin-bottom:10px;
+  line-height:1.2;
+}
+.svc p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.55;
+  flex:1;
+}
+.svc-arrow{
+  margin-top:18px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--dim);
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .3s;
+}
+.svc:hover .svc-arrow{color:var(--accent)}
+
+/* ====== skills ====== */
+.skills{padding:140px 0;border-top:1px solid var(--line-soft)}
+.skills-stack{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:30px;
+}
+.stack-card{
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:30px;
+  background:var(--panel);
+  transition:border-color .3s, transform .3s;
+}
+.stack-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.stack-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:22px;padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+}
+.stack-head h4{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:22px;
+  letter-spacing:-.01em;
+}
+.stack-head h4 em{font-style:italic;color:var(--accent)}
+.stack-head .tag{
+  font-family:var(--mono);font-size:11px;
+  color:var(--dim);
+  text-transform:uppercase;letter-spacing:.12em;
+}
+.stack-list{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.chip{
+  padding:7px 14px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  background:var(--bg);
+  transition:all .25s;
+}
+.chip:hover{
+  background:var(--accent);color:#0a0b0d;
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+.chip.hot{
+  background:rgba(196,255,61,.08);
+  color:var(--accent);
+  border-color:rgba(196,255,61,.3);
+}
+
+/* ====== experience timeline ====== */
+.experience{padding:140px 0;border-top:1px solid var(--line-soft);background:var(--bg-soft)}
+.timeline{
+  position:relative;
+  margin-top:30px;
+}
+.timeline::before{
+  content:"";position:absolute;
+  left:140px;top:10px;bottom:10px;
+  width:1px;background:var(--line);
+}
+.exp-item{
+  display:grid;
+  grid-template-columns:140px 1fr;
+  gap:60px;
+  padding:34px 0;
+  position:relative;
+  border-bottom:1px dashed var(--line-soft);
+}
+.exp-item:last-child{border-bottom:none}
+.exp-date{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  padding-top:6px;
+}
+.exp-date b{
+  display:block;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:30px;
+  color:var(--accent);
+  letter-spacing:-.01em;
+  text-transform:none;
+  margin-bottom:4px;
+}
+.exp-content{position:relative}
+.exp-content::before{
+  content:"";position:absolute;
+  left:-66px;top:14px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--bg);
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 4px var(--bg-soft);
+}
+.exp-content h4{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:26px;
+  letter-spacing:-.01em;
+  margin-bottom:6px;
+}
+.exp-content .company{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--accent);
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+  flex-wrap:wrap;
+}
+.exp-content .company .pin{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:3px 10px;border:1px solid var(--line);border-radius:99px;
+  color:var(--muted);font-size:11px;
+}
+.exp-list{list-style:none;padding:0}
+.exp-list li{
+  position:relative;
+  padding-left:22px;
+  margin-bottom:8px;
+  color:var(--muted);
+  font-size:14.5px;
+  line-height:1.55;
+}
+.exp-list li::before{
+  content:"→";
+  position:absolute;left:0;top:0;
+  color:var(--accent);
+  font-family:var(--mono);
+}
+
+/* ====== contact ====== */
+.contact{
+  padding:140px 0 100px;
+  border-top:1px solid var(--line-soft);
+  position:relative;overflow:hidden;
+}
+.contact::before{
+  content:"";position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:1200px;height:600px;
+  background:radial-gradient(ellipse, rgba(196,255,61,.05), transparent 60%);
+  pointer-events:none;
+}
+.contact-inner{position:relative;z-index:2;text-align:center}
+.contact h2{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(50px,7vw,96px);
+  line-height:.95;
+  letter-spacing:-.03em;
+  margin-bottom:24px;
+}
+.contact h2 em{font-style:italic;color:var(--accent);font-weight:400}
+.contact .sub{
+  font-size:18px;color:var(--muted);
+  max-width:520px;margin:0 auto 50px;
+}
+.contact-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  max-width:980px;margin:0 auto 60px;
+}
+.cc{
+  border:1px solid var(--line);
+  border-radius:var(--r-md);
+  padding:30px 24px;
+  background:var(--panel);
+  text-align:left;
+  transition:all .3s;
+  display:block;
+}
+.cc:hover{border-color:var(--accent);transform:translateY(-4px);background:var(--bg-soft)}
+.cc .label{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--dim);
+  text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.cc .label::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+}
+.cc .val{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:20px;
+  color:var(--text);
+  letter-spacing:-.01em;
+  margin-bottom:6px;
+  word-break:break-word;
+}
+.cc .meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+.cta-final{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:18px 32px;
+  background:var(--accent);
+  color:#0a0b0d;
+  border-radius:99px;
+  font-family:var(--mono);font-size:14px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+  transition:all .3s;
+}
+.cta-final:hover{
+  background:var(--accent-soft);
+  transform:translateY(-3px);
+  box-shadow:0 18px 50px rgba(196,255,61,.3);
+}
+
+/* ====== footer ====== */
+footer{
+  border-top:1px solid var(--line-soft);
+  padding:34px 36px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:18px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--dim);
+  position:relative;z-index:2;
+}
+footer .copy{display:flex;align-items:center;gap:14px}
+footer .status{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 12px;border:1px solid var(--line);border-radius:99px;
+  color:var(--muted);
+}
+footer .status::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+  animation:pulse 2s ease-in-out infinite;
+}
+
+/* ====== reveals ====== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s, transform .9s}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ====== responsive ====== */
+@media (max-width: 1024px){
+  .hero-grid{grid-template-columns:1fr;gap:60px}
+  .portrait{max-width:360px;margin:0 auto}
+  .about-grid{grid-template-columns:1fr;gap:50px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .skills-stack{grid-template-columns:1fr}
+  .contact-cards{grid-template-columns:1fr}
+  .timeline::before{left:0}
+  .exp-item{grid-template-columns:1fr;gap:18px}
+  .exp-content::before{display:none}
+  .exp-date{padding-top:0}
+  .exp-date b{display:inline-block;margin-right:14px}
+}
+@media (max-width: 720px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .wrap{padding:0 20px}
+  .hero{padding:120px 0 60px}
+  .hero h1{font-size:clamp(44px,12vw,72px)}
+  .services-grid{grid-template-columns:1fr}
+  .bio-grid{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+  .hero-stats .item b{font-size:28px}
+  .section-head .text-right{text-align:left}
+  .card-1,.card-2{display:none}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start}
+}
+::selection{background:var(--accent);color:#000}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="brand">
+    <span class="brand-dot"></span>
+    <span><b>RONNIE</b> APUADA <span>/ ronskiee</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#services">services</a>
+    <a href="#skills">stack</a>
+    <a href="#work">experience</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+  <button class="menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-meta reveal">
+          <span class="badge">Available for projects</span>
+          <span class="line"></span>
+          <span>Nueva Ecija, PH</span>
+        </div>
+        <h1 class="reveal">
+          Building <span class="italic">resilient</span><br>
+          systems for <span class="italic">25+</span><br>
+          years.
+        </h1>
+        <p class="hero-sub reveal">
+          I'm <b>Ronnie T. Apuada</b> — a Microsoft Certified IT Technician & Programmer based in the Philippines. I design, build, and maintain the infrastructure and software that keeps organizations running.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#contact" class="btn btn-primary">
+            Hire me <span class="arrow">→</span>
+          </a>
+          <a href="#services" class="btn btn-ghost">
+            View services
+          </a>
+        </div>
+      </div>
+      <div class="portrait-wrap reveal">
+        <div class="portrait">
+          <img src="ronnie-photo.jpg" alt="Ronnie T. Apuada">
+          <div class="portrait-tag">
+            <div>
+              <b>Ronnie T. Apuada</b>
+              IT Engineer / Programmer
+            </div>
+            <div style="text-align:right">
+              MCP<br>#6207934
+            </div>
+          </div>
+        </div>
+        <div class="portrait-card card-1">
+          <b>25y+</b>
+          on the field
+        </div>
+        <div class="portrait-card card-2">
+          <b>500+</b>
+          projects shipped
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="item"><b><em>11</em>+ yrs</b>at PhilRice</div>
+      <div class="item"><b><em>5</em></b>countries served</div>
+      <div class="item"><b><em>100</em>%</b>client satisfaction</div>
+      <div class="item"><b><em>∞</em></b>cables crimped</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>
+      <span>Python</span><span class="dot"></span>
+      <span>PHP</span><span class="dot"></span>
+      <span>JavaScript</span><span class="dot"></span>
+      <span>VB.NET</span><span class="dot"></span>
+      <span>MySQL</span><span class="dot"></span>
+      <span>SQL Server</span><span class="dot"></span>
+      <span>Linux</span><span class="dot"></span>
+      <span>Windows Server</span><span class="dot"></span>
+      <span>Network Engineering</span><span class="dot"></span>
+      <span>CCTV / Biometric</span><span class="dot"></span>
+      <span>Microsoft Certified</span><span class="dot"></span>
+    </span>
+    <span aria-hidden="true">
+      <span>Python</span><span class="dot"></span>
+      <span>PHP</span><span class="dot"></span>
+      <span>JavaScript</span><span class="dot"></span>
+      <span>VB.NET</span><span class="dot"></span>
+      <span>MySQL</span><span class="dot"></span>
+      <span>SQL Server</span><span class="dot"></span>
+      <span>Linux</span><span class="dot"></span>
+      <span>Windows Server</span><span class="dot"></span>
+      <span>Network Engineering</span><span class="dot"></span>
+      <span>CCTV / Biometric</span><span class="dot"></span>
+      <span>Microsoft Certified</span><span class="dot"></span>
+    </span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-label">01 — About</div>
+        <h2 class="section-title">A quarter-century<br>of <em>quiet expertise.</em></h2>
+      </div>
+      <div class="text-right">
+        From the dial-up era to modern cloud-adjacent infrastructure — I've kept up the whole way.
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="ronnie-stylized.jpg" alt="Ronnie T. Apuada">
+      </div>
+      <div class="about-body reveal">
+        <p class="lead">
+          "I'm a dedicated IT professional with over two decades of hands-on experience — fluent in both the wire and the code."
+        </p>
+        <p>
+          Currently I serve as <b>IT Technician at the Philippine Rice Research Institute (PhilRice)</b>, where I maintain, diagnose, and troubleshoot ICT equipment — servers, routers, switches, CCTV, biometric devices, and the workstations that power day-to-day operations.
+        </p>
+        <p>
+          On the software side, I develop custom applications, database solutions, and web-based information systems using <b>PHP, Python, Visual Basic, and modern web stacks</b>. I also deploy structured cabling, LAN, wireless networks, and physical security systems end-to-end.
+        </p>
+        <div class="bio-grid">
+          <div class="bio-item">
+            <div class="k">Born</div>
+            <div class="v">17 Nov 1981</div>
+          </div>
+          <div class="bio-item">
+            <div class="k">Based in</div>
+            <div class="v">Muñoz, Nueva Ecija</div>
+          </div>
+          <div class="bio-item">
+            <div class="k">Languages</div>
+            <div class="v">Filipino · English</div>
+          </div>
+          <div class="bio-item">
+            <div class="k">Education</div>
+            <div class="v">BS Computer Science</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">M</div>
+          <div class="info">
+            <b>Microsoft Certified Professional</b>
+            <span>Verified ID · 6207934</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-label">02 — Services</div>
+        <h2 class="section-title">What I can <em>build</em><br>or <em>fix</em> for you.</h2>
+      </div>
+      <div class="text-right">
+        Twelve focused practice areas, all backed by real production experience and a long list of satisfied clients.
+      </div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="svc">
+        <div class="svc-num">01</div>
+        <div class="svc-icon">⚙</div>
+        <h3>Computer Repair & Maintenance</h3>
+        <p>Diagnosis, repair, and ongoing maintenance of desktops, laptops, and workstations — including hardware upgrades and software installation.</p>
+        <span class="svc-arrow">Hardware →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">02</div>
+        <div class="svc-icon">⌬</div>
+        <h3>Server Management</h3>
+        <p>Installation, configuration, and maintenance of servers. Windows and Linux server administration and troubleshooting.</p>
+        <span class="svc-arrow">Infra →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">03</div>
+        <div class="svc-icon">⌁</div>
+        <h3>Network Solutions</h3>
+        <p>LAN/WAN setup, structured cabling, router and switch configuration, and wireless network deployment & optimization.</p>
+        <span class="svc-arrow">Network →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">04</div>
+        <div class="svc-icon">◉</div>
+        <h3>CCTV Installation</h3>
+        <p>Professional surveillance camera installation, configuration, and maintenance. End-to-end security system setup and monitoring.</p>
+        <span class="svc-arrow">Security →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">05</div>
+        <div class="svc-icon">⌖</div>
+        <h3>Biometric Systems</h3>
+        <p>Installation and configuration of fingerprint scanners, access control systems, and time-attendance solutions.</p>
+        <span class="svc-arrow">Access →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">06</div>
+        <div class="svc-icon">⛨</div>
+        <h3>Security & Antivirus</h3>
+        <p>Internet security implementation, firewall configuration, antivirus & anti-spyware deployment, and network protection.</p>
+        <span class="svc-arrow">Defense →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">07</div>
+        <div class="svc-icon">⌁</div>
+        <h3>Web Development</h3>
+        <p>Custom website design and development using HTML, CSS, JavaScript, PHP, and modern frameworks. Responsive and user-friendly.</p>
+        <span class="svc-arrow">Build →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">08</div>
+        <div class="svc-icon">{ }</div>
+        <h3>Software Development</h3>
+        <p>Custom application development using Python, Visual Basic, and VB.NET. Desktop applications tailored to your business needs.</p>
+        <span class="svc-arrow">Code →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">09</div>
+        <div class="svc-icon">▤</div>
+        <h3>Database Management</h3>
+        <p>Database design, development, and administration using MySQL, SQL Server, and MS Access. Migration and optimization included.</p>
+        <span class="svc-arrow">Data →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">10</div>
+        <div class="svc-icon">⌗</div>
+        <h3>System Development</h3>
+        <p>Inventory systems, record management, information systems, and automated reporting solutions for organizations.</p>
+        <span class="svc-arrow">Systems →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">11</div>
+        <div class="svc-icon">⎙</div>
+        <h3>Printer Support</h3>
+        <p>Printer installation, maintenance, troubleshooting, and network printer configuration for office environments.</p>
+        <span class="svc-arrow">Office →</span>
+      </div>
+      <div class="svc">
+        <div class="svc-num">12</div>
+        <div class="svc-icon">◇</div>
+        <h3>IT Training</h3>
+        <p>Training sessions on basic computer operations, troubleshooting techniques, and IT best practices for staff members.</p>
+        <span class="svc-arrow">Teach →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-label">03 — Stack</div>
+        <h2 class="section-title">The <em>tools</em><br>in my belt.</h2>
+      </div>
+      <div class="text-right">
+        Languages, frameworks, hardware, and protocols I've used in shipped, paid, production work.
+      </div>
+    </div>
+    <div class="skills-stack reveal">
+      <div class="stack-card">
+        <div class="stack-head">
+          <h4><em>{</em> Programming</h4>
+          <span class="tag">Languages</span>
+        </div>
+        <div class="stack-list">
+          <span class="chip hot">Python</span>
+          <span class="chip hot">PHP</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">Visual Basic</span>
+          <span class="chip">VB.NET</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-head">
+          <h4><em>▤</em> Database</h4>
+          <span class="tag">Backend</span>
+        </div>
+        <div class="stack-list">
+          <span class="chip hot">MySQL</span>
+          <span class="chip hot">SQL Server</span>
+          <span class="chip">MS Access</span>
+          <span class="chip">Database Design</span>
+          <span class="chip">SQL Queries</span>
+          <span class="chip">Reports</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-head">
+          <h4><em>⌬</em> Operating Systems</h4>
+          <span class="tag">Platforms</span>
+        </div>
+        <div class="stack-list">
+          <span class="chip">Windows 11/10/7/XP</span>
+          <span class="chip">Windows Server</span>
+          <span class="chip hot">Linux (Red Hat)</span>
+          <span class="chip">MS Office Suite</span>
+          <span class="chip">System Recovery</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-head">
+          <h4><em>⌁</em> Networking</h4>
+          <span class="tag">Infrastructure</span>
+        </div>
+        <div class="stack-list">
+          <span class="chip hot">LAN/WAN</span>
+          <span class="chip">TCP/IP</span>
+          <span class="chip">DNS</span>
+          <span class="chip">Routers & Switches</span>
+          <span class="chip">Structured Cabling</span>
+          <span class="chip">Wireless</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-head">
+          <h4><em>⛨</em> Security</h4>
+          <span class="tag">Defense</span>
+        </div>
+        <div class="stack-list">
+          <span class="chip hot">CCTV Systems</span>
+          <span class="chip">Biometric Devices</span>
+          <span class="chip">Firewalls</span>
+          <span class="chip">Antivirus</span>
+          <span class="chip">Network Security</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-head">
+          <h4><em>⚙</em> Dev Tools</h4>
+          <span class="tag">Workflow</span>
+        </div>
+        <div class="stack-list">
+          <span class="chip hot">VS Code</span>
+          <span class="chip">Visual Studio</span>
+          <span class="chip">Git</span>
+          <span class="chip">XAMPP / WAMP</span>
+          <span class="chip">WordPress</span>
+          <span class="chip">Bootstrap</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="work" class="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-label">04 — Experience</div>
+        <h2 class="section-title">A timeline of<br><em>shipped</em> work.</h2>
+      </div>
+      <div class="text-right">
+        Five organizations, two countries, one consistent record of keeping systems alive and reliable.
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="exp-item">
+        <div class="exp-date">
+          <b>2013</b>
+          present
+        </div>
+        <div class="exp-content">
+          <h4>IT Technician</h4>
+          <div class="company">
+            Philippine Rice Research Institute (PhilRice)
+            <span class="pin">📍 Nueva Ecija, PH</span>
+            <span class="pin">11+ years</span>
+          </div>
+          <ul class="exp-list">
+            <li>Maintain, diagnose, repair ICT equipment including servers, routers, and switches.</li>
+            <li>Develop and maintain web-based information systems using PHP, Python, and MySQL.</li>
+            <li>Create database solutions and automated reports using SQL and VB.NET.</li>
+            <li>Deploy structured cabling, LAN, wireless, CCTV, and biometric systems.</li>
+            <li>Develop inventory management and tracking systems; train staff on system usage.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">
+          <b>2009</b>
+          2010
+        </div>
+        <div class="exp-content">
+          <h4>IT Technician</h4>
+          <div class="company">
+            DGCOMM Solutions SDN BHD
+            <span class="pin">📍 Brunei</span>
+          </div>
+          <ul class="exp-list">
+            <li>Maintained computer networks and server infrastructure across client sites.</li>
+            <li>Developed scripts for system automation and monitoring.</li>
+            <li>Set up and configured surveillance camera systems and ACTATEK fingerprint security devices.</li>
+            <li>Implemented database backup and recovery solutions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">
+          <b>2006</b>
+          2009
+        </div>
+        <div class="exp-content">
+          <h4>IT Technician</h4>
+          <div class="company">
+            Octagon Computer Superstore
+            <span class="pin">📍 Naga City, PH</span>
+          </div>
+          <ul class="exp-list">
+            <li>Installed, configured, and upgraded operating systems and software.</li>
+            <li>Developed inventory tracking applications using Visual Basic.</li>
+            <li>Created sales reporting systems with MS Access database.</li>
+            <li>Provided technical support and help desk services.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">
+          <b>2003</b>
+          2005
+        </div>
+        <div class="exp-content">
+          <h4>IT Technician</h4>
+          <div class="company">
+            Skoolnet Computer Center
+            <span class="pin">📍 Naga City, PH</span>
+          </div>
+          <ul class="exp-list">
+            <li>Installed and configured operating systems and software applications.</li>
+            <li>Developed student management database using MS Access.</li>
+            <li>Created basic web pages using HTML and CSS; provided technical training.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">
+          <b>2000</b>
+          2003
+        </div>
+        <div class="exp-content">
+          <h4>IT Technician</h4>
+          <div class="company">
+            Smartbrands Computer Center (ISP)
+            <span class="pin">📍 Naga City, PH</span>
+          </div>
+          <ul class="exp-list">
+            <li>PC assembly, diagnostics, and computer system maintenance.</li>
+            <li>Configured network servers across Win98, WinNT, Win2000, and Linux.</li>
+            <li>LAN installation, TCP/IP configuration, and cable crimping.</li>
+            <li>Developed simple automation scripts and maintained backup systems.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="section-label reveal" style="justify-content:center">05 — Contact</div>
+      <h2 class="reveal">Got a project,<br>a problem, or a <em>broken server?</em></h2>
+      <p class="sub reveal">
+        Whether it's a one-off fix, a long-term system build, or just a question — I respond fast and honest.
+      </p>
+      <div class="contact-cards reveal">
+        <a class="cc" href="tel:+639493145942">
+          <div class="label">Phone</div>
+          <div class="val">+63 949 314 5942</div>
+          <div class="meta">tap to call · sms welcome</div>
+        </a>
+        <a class="cc" href="mailto:ronskieedoo@gmail.com">
+          <div class="label">Email</div>
+          <div class="val">ronskieedoo@gmail.com</div>
+          <div class="meta">replies within 24h</div>
+        </a>
+        <div class="cc">
+          <div class="label">Location</div>
+          <div class="val">#152 Purok 1, Maligaya</div>
+          <div class="meta">Sci. City of Muñoz, Nueva Ecija 3119</div>
+        </div>
+      </div>
+      <a href="mailto:ronskieedoo@gmail.com" class="cta-final reveal">
+        Start a conversation <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copy">
+    © 2026 Ronnie T. Apuada
+    <span class="status">System operational</span>
+  </div>
+  <div>
+    Built with care · MCP #6207934
+  </div>
+</footer>
+
+<script>
+// nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 5) * 60 + 'ms';
+  io.observe(el);
+});
+
+// stagger reveal on hero
+window.addEventListener('load', () => {
+  document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in'), 100 + i * 120);
+  });
+});
+</script>
+</body>
+</html>
